@@ -1,0 +1,352 @@
+<title>Maria Eduarda Wintgens</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Portfólio de Maria Eduarda Wintgens, designer de produto e embalagem em Porto Alegre.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&family=Outfit:wght@500;600;700&display=swap">
+<style>
+/* Layout: home em ordem Sobre, Projetos, Experiência, Contato.
+   Clicar num projeto abre a página dele (#slug) com texto e galeria; voltar leva à lista. */
+:root {
+  --bg: #060B08;
+  --surface: #0E1612;
+  --line: #1D2B24;
+  --fg: #EEF4F0;
+  --muted: #94A79C;
+  --green: #35E08A;
+  --green-ink: #04140B;
+  --teal: #12B8A6;
+  --grad: linear-gradient(135deg, #35E08A 0%, #12B8A6 100%);
+  --tile: linear-gradient(160deg, rgba(53,224,138,.13), rgba(18,184,166,.03) 60%, rgba(255,255,255,.02));
+  --display: "Outfit", "Nunito", system-ui, sans-serif;
+  --body: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --r-lg: 28px;
+  --r-md: 18px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+body {
+  margin: 0; color: var(--fg);
+  background:
+    radial-gradient(55rem 38rem at 88% -6%, rgba(53,224,138,.20), transparent 62%),
+    radial-gradient(48rem 40rem at -8% 42%, rgba(18,184,166,.13), transparent 62%),
+    radial-gradient(40rem 30rem at 100% 85%, rgba(53,224,138,.10), transparent 62%),
+    var(--bg);
+  background-attachment: fixed;
+  font-family: var(--body); font-size: 1.0625rem; line-height: 1.45;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 4rem;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--green); outline-offset: 3px; border-radius: 8px; }
+.wrap { max-width: 1160px; margin: 0 auto; }
+
+.nav { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; padding-block: 0.75rem; background: rgba(6,11,8,.78); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+.logo { font-family: var(--display); font-weight: 600; text-decoration: none; display: flex; align-items: center; gap: .6rem; }
+.logo i { width: 2.1rem; height: 2.1rem; border-radius: 50%; background: var(--grad); color: var(--green-ink); display: grid; place-items: center; font-style: normal; font-size: .85rem; font-weight: 700; }
+.links { display: flex; gap: .35rem; flex-wrap: wrap; }
+.links a { text-decoration: none; padding: .45rem .95rem; border-radius: 999px; font-weight: 600; font-size: .95rem; color: var(--muted); transition: background .2s, color .2s; }
+.links a:hover { background: var(--surface); color: var(--fg); }
+.links a.cta { background: var(--grad); color: var(--green-ink); }
+.links a.cta:hover { background: var(--fg); color: var(--bg); }
+
+h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: .98; letter-spacing: -.025em; text-wrap: balance; margin: 0; }
+h1 { font-size: clamp(2.6rem, 7vw, 5.4rem); color: var(--fg); background: linear-gradient(180deg, #FFFFFF 35%, #8FE9BD 115%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; padding-bottom: .08em; }
+h2 { font-size: clamp(2rem, 4.5vw, 3.4rem); }
+section { padding-block: clamp(2rem, 5vw, 4rem); }
+.sec-head { display: flex; justify-content: space-between; align-items: end; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.sec-head p { margin: 0; color: var(--muted); max-width: 26rem; }
+
+.btns { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .85rem 1.5rem; border-radius: 999px; text-decoration: none; border: 1.5px solid var(--line); background: transparent; color: var(--fg); font: inherit; font-weight: 700; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.btn:hover { border-color: var(--fg); }
+.btn.primary { background: var(--grad); border-color: transparent; color: var(--green-ink); box-shadow: 0 8px 28px rgba(53,224,138,.28); }
+.btn.primary:hover { background: var(--fg); border-color: transparent; color: var(--bg); }
+
+/* sobre */
+.hero { display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center; padding-block: clamp(2rem, 6vw, 4.5rem); }
+.hero > * { min-width: 0; }
+.lead { font-size: clamp(1.1rem, 2vw, 1.25rem); line-height: 1.5; color: var(--muted); max-width: 36rem; margin: 1.25rem 0 1.75rem; }
+.bento { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+.tile { background: var(--tile); border: 1px solid rgba(53,224,138,.22); border-radius: 22px; padding: 1.05rem 1.2rem 1.15rem; display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
+.tile span { font-size: .8rem; font-weight: 700; color: var(--green); }
+.tile strong { font-family: var(--display); font-weight: 600; font-size: 1.2rem; line-height: 1.15; letter-spacing: -.01em; }
+.tile em { font-style: normal; font-size: .9rem; color: var(--muted); }
+.tile.hl { grid-column: 1 / -1; background: var(--grad); border-color: transparent; color: var(--green-ink); box-shadow: 0 18px 50px rgba(53,224,138,.22); }
+.tile.hl span, .tile.hl em { color: var(--green-ink); opacity: .75; }
+.tile.hl strong { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+
+/* projetos */
+.work { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.card { text-decoration: none; display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+.card .ph { border-radius: var(--r-lg); overflow: hidden; aspect-ratio: 4/3; background: var(--surface); position: relative; box-shadow: 0 0 0 1px rgba(53,224,138,.14); }
+.card .ph::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(6,11,8,.55)); pointer-events: none; }
+.card .ph img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+.card:hover .ph img { transform: scale(1.05); }
+.card h3 { font-size: 1.6rem; }
+.card p { margin: .25rem 0 0; color: var(--muted); font-size: 1rem; }
+.tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+.tags span { font-size: .82rem; border-radius: 999px; padding: .15rem .7rem; background: var(--surface); color: var(--muted); }
+
+/* experiência */
+.about { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(1.5rem, 4vw, 4rem); border-top: 1.5px solid var(--line); }
+.about > * { min-width: 0; }
+.skills { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.skills li { border: 1px solid rgba(53,224,138,.22); background: var(--tile); border-radius: 999px; padding: .3rem .9rem; font-size: .95rem; }
+.xp { list-style: none; margin: 0; padding: 0; }
+.xp li { display: grid; grid-template-columns: 8.5rem 1fr; gap: 1rem; padding-block: .85rem; border-bottom: 1.5px solid var(--line); }
+.xp li:first-child { padding-top: 0; }
+.xp time { color: var(--muted); font-size: .92rem; }
+.xp strong { font-family: var(--display); font-weight: 600; font-size: 1.15rem; display: block; }
+.xp span { color: var(--muted); font-size: .95rem; }
+
+/* contato */
+.contact { background: radial-gradient(40rem 22rem at 100% 0%, rgba(255,255,255,.35), transparent 60%), var(--grad); color: var(--green-ink); border-radius: var(--r-lg); padding: clamp(1.75rem, 5vw, 3.5rem); display: grid; gap: 1.1rem; box-shadow: 0 30px 80px rgba(53,224,138,.18); }
+.contact h2 { font-size: clamp(2.2rem, 6vw, 4.6rem); max-width: 14ch; }
+.contact p { margin: 0; max-width: 32rem; font-weight: 600; }
+.mail { font-family: var(--display); font-weight: 600; font-size: clamp(1.2rem, 3.2vw, 2rem); overflow-wrap: anywhere; user-select: all; }
+.contact .btn { border-color: var(--green-ink); color: var(--green-ink); }
+.contact .btn:hover { background: var(--green-ink); color: var(--green); }
+.contact .btn.dark { background: var(--green-ink); color: var(--green); }
+.contact .btn.dark:hover { background: var(--bg); border-color: var(--bg); }
+footer { padding-top: 2rem; color: var(--muted); font-size: .9rem; }
+
+/* página de projeto */
+.back { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; color: var(--muted); font-weight: 700; padding: .5rem 1rem .5rem .8rem; border-radius: 999px; border: 1.5px solid var(--line); margin-top: 1rem; }
+.back:hover { color: var(--fg); border-color: var(--fg); }
+.case-top { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.5rem, 4vw, 4rem); padding-block: clamp(2rem, 5vw, 3.5rem); }
+.case-top > * { min-width: 0; }
+.case-top h1 { font-size: clamp(2.8rem, 8vw, 6rem); }
+.sub { color: var(--green); font-family: var(--display); font-weight: 500; font-size: 1.2rem; margin: .8rem 0 0; }
+.case-text p { margin: 0 0 .8rem; max-width: 36rem; line-height: 1.5; }
+.meta { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: .5rem 2rem; margin: 1.5rem 0 0; }
+.meta dt { color: var(--muted); font-size: .85rem; }
+.meta dd { margin: 0; font-weight: 700; }
+.gal { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; }
+.gal figure { margin: 0; min-width: 0; }
+.gal figure.wide { grid-column: 1 / -1; }
+.gal button { display: block; width: 100%; padding: 0; border: 0; background: var(--surface); border-radius: var(--r-lg); overflow: hidden; cursor: zoom-in; }
+.gal img { width: 100%; transition: transform .5s ease; }
+.gal button:hover img { transform: scale(1.02); }
+.gal figcaption { color: var(--muted); font-size: .95rem; padding: .7rem .4rem 0; max-width: 40rem; }
+.more { border-top: 1.5px solid var(--line); margin-top: 3rem; padding-top: 2.5rem; }
+.more h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: 1.5rem; }
+.more .work { grid-template-columns: repeat(2, 1fr); }
+
+.lang { border: 1.5px solid rgba(53,224,138,.35); background: transparent; color: var(--green); font: inherit; font-size: .85rem; font-weight: 700; border-radius: 999px; padding: .4rem .8rem; cursor: pointer; margin-left: .35rem; transition: background .2s, color .2s; }
+.lang:hover { background: var(--green); color: var(--green-ink); }
+dialog { border: 0; padding: 0; background: transparent; max-width: 96vw; max-height: 94vh; color: var(--fg); }
+dialog::backdrop { background: rgba(2,6,4,.92); }
+dialog img { max-height: 88vh; border-radius: var(--r-md); margin: 0 auto; }
+dialog .x { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 1rem); right: 1rem; }
+
+@media (max-width: 860px) {
+  .hero, .case-top, .about { grid-template-columns: 1fr; }
+  .work, .more .work { grid-template-columns: 1fr; }
+  .meta { grid-template-columns: repeat(2, auto); }
+}
+@media (max-width: 560px) {
+  .gal { grid-template-columns: 1fr; }
+  .xp li { grid-template-columns: 1fr; gap: .2rem; }
+  .links a:not(.cta) { padding-inline: .6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+</style>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#sobre"><i>ME</i> Maria Eduarda</a>
+    <nav class="links" aria-label="Principal">
+      <a href="#sobre" data-en="About">Sobre</a>
+      <a href="#projetos" data-en="Projects">Projetos</a>
+      <a href="#experiencia" data-en="Experience">Experiência</a>
+      <a class="cta" href="#contato" data-en="Contact">Contato</a><button class="lang" id="lang" type="button" aria-label="Mudar idioma / Change language">EN</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- HOME -->
+  <div id="home">
+    <div class="hero" id="sobre">
+      <div>
+        <h1 data-en="Hi, I'm Maria Eduarda.">Oi, eu sou a Maria Eduarda.</h1>
+        <p class="lead" data-en="Product design analyst with a UFRGS degree and over 5 years in packaging, visual identity and product development. I take work from concept to final artwork, with 3D modeling, rendering and interface design, and I work directly with international suppliers.">Analista de design de produto formada pela UFRGS, com mais de 5 anos em embalagem, identidade visual e desenvolvimento de produtos. Vou da criação à arte final, com modelagem 3D, renderização e interface, e converso com fornecedores internacionais.</p>
+        <div class="btns">
+          <a class="btn primary" href="#projetos" data-en="See projects">Ver projetos</a>
+          <a class="btn" href="#contato" data-en="Get in touch">Falar comigo</a>
+        </div>
+      </div>
+      <div class="bento">
+        <div class="tile hl"><span data-en="Award">Prêmio</span><strong data-en="Bronze, Brazilian Packaging Award">Bronze no Prêmio Brasileiro de Embalagem</strong><em data-en="2025, academic project &quot;Caminhos à Olímpia&quot;">2025, projeto acadêmico "Caminhos à Olímpia"</em></div>
+        <div class="tile"><span data-en="Location">Onde</span><strong>Porto Alegre, RS</strong></div>
+        <div class="tile"><span data-en="Education">Formação</span><strong data-en="Product Design, UFRGS">Design de Produto, UFRGS</strong></div>
+        <div class="tile"><span data-en="Focus">Atuação</span><strong data-en="Packaging, labels and identity">Embalagem, rótulo e identidade</strong></div>
+        <div class="tile"><span data-en="Languages">Idiomas</span><strong data-en="Advanced English, basic Spanish">Inglês avançado, espanhol básico</strong></div>
+      </div>
+    </div>
+
+    <section id="projetos">
+      <div class="sec-head">
+        <h2 data-en="Projects">Projetos</h2>
+        <p data-en="Click a project to read about it and see all the images.">Clica em um projeto para ver o texto e todas as imagens.</p>
+      </div>
+      <div class="work" id="grid"></div>
+    </section>
+
+    <section class="about" id="experiencia">
+      <div>
+        <h2 data-en="Experience">Experiência</h2>
+        <ul class="skills">
+          <li>Illustrator</li><li>Photoshop</li><li>InDesign</li><li>Figma</li><li>Rhinoceros 3D</li><li>Inventor</li><li>CorelDRAW</li><li>AutoCAD</li><li>RD Station</li>
+        </ul>
+      </div>
+      <ul class="xp">
+        <li><time data-en="2025 to present">2025 a hoje</time><div><strong>Koala Brands Group</strong><span data-en="Product Design Analyst. Hired as Junior Assistant and promoted to Mid-level in Feb 2026. Packaging for audio and home care products, user manuals, and liaison with international suppliers.">Analista de Design de Produto. Admitida como Assistente Júnior e promovida a Pleno em fev. 2026. Embalagens de áudio e home care, manuais de usuário e contato com fornecedores internacionais.</span></div></li>
+        <li><time data-en="2023 to 2025">2023 a 2025</time><div><strong>Born Good Design</strong><span data-en="Designer. Packaging and labels for small and mid-sized food, perfumery and cleaning companies.">Designer. Embalagens e rótulos para pequenas e médias empresas de alimentos, perfumaria e limpeza.</span></div></li>
+        <li><time data-en="2023 to 2024">2023 a 2024</time><div><strong>Studio Brand&amp;Book</strong><span data-en="Graphic Design intern. Cards, illustrations and printed panels.">Estágio em Design Gráfico. Cards, ilustrações e painéis impressos.</span></div></li>
+        <li><time>2023</time><div><strong>Carvalho Leite Studio</strong><span data-en="Product Design intern. Modeling and rendering of furniture and objects.">Estágio em Design de Produto. Modelagem e renderização de móveis e objetos.</span></div></li>
+        <li><time data-en="2021 to 2023">2021 a 2023</time><div><strong>CADINFRA/SUINFRA UFRGS</strong><span data-en="Design scholarship. Signage materials for the university.">Bolsista de Design. Materiais de sinalização para a universidade.</span></div></li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- PÁGINA DE PROJETO -->
+  <article id="project" hidden></article>
+
+  <section id="contato" style="padding-top:0">
+    <div class="contact">
+      <h2 data-en="Let's talk about your project.">Vamos conversar sobre o teu projeto.</h2>
+      <p data-en="I'm open to new opportunities and packaging projects.">Estou aberta a conversas sobre novas oportunidades e projetos de embalagem.</p>
+      <div class="mail" id="mail">duda.ow75@gmail.com</div>
+      <div class="btns">
+        <button class="btn dark" type="button" id="copy">Copiar e-mail</button>
+        <a class="btn" href="https://www.behance.net/mariawintgens" target="_blank" rel="noopener" data-en="See my Behance">Ver o Behance</a>
+      </div>
+    </div>
+    <footer>Maria Eduarda Oliveira Wintgens da Silva · Porto Alegre, RS</footer>
+  </section>
+</main>
+
+<dialog id="lb" aria-label="Imagem ampliada">
+  <button class="btn primary x" type="button" id="close" data-en="Close">Fechar</button>
+  <img id="lbimg" alt="">
+</dialog>
+
+<script src="projects.js"></script>
+<script>
+(function () {
+  var P = window.PROJECTS || [];
+  var home = document.getElementById('home'), proj = document.getElementById('project'), grid = document.getElementById('grid');
+  var lb = document.getElementById('lb'), lbimg = document.getElementById('lbimg');
+  var langBtn = document.getElementById('lang'), c = document.getElementById('copy');
+  var BASE = document.title;
+  var UI = {
+    back: ['← Todos os projetos', '← All projects'], others: ['Outros projetos', 'Other projects'],
+    studio: ['Estúdio', 'Studio'], delivery: ['Entrega', 'Deliverables'], tools: ['Ferramentas', 'Tools'],
+    copy: ['Copiar e-mail', 'Copy email'], copied: ['E-mail copiado', 'Email copied'], sel: ['Selecionado, use Ctrl+C', 'Selected, press Ctrl+C']
+  };
+  function pick() {
+    try { var q = new URLSearchParams(location.search).get('lang'); if (q === 'en' || q === 'pt') return q; } catch (e) {}
+    try { var s = localStorage.getItem('lang'); if (s === 'en' || s === 'pt') return s; } catch (e) {}
+    return (navigator.language || 'pt').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en';
+  }
+  var lang = pick();
+  function t(k) { return UI[k][lang === 'en' ? 1 : 0]; }
+
+  function loc(p) {
+    if (lang !== 'en' || !p.en) return p;
+    var o = {}, k; for (k in p) o[k] = p[k];
+    for (k in p.en) if (k !== 'gallery') o[k] = p.en[k];
+    o.gallery = p.gallery.map(function (g, i) {
+      var x = {}, kk, eg = (p.en.gallery || [])[i] || {};
+      for (kk in g) x[kk] = g[kk];
+      for (kk in eg) x[kk] = eg[kk];
+      return x;
+    });
+    return o;
+  }
+
+  function card(p) {
+    return '<a class="card" href="#' + p.slug + '"><div class="ph"><img src="' + p.cover + '" alt="' + p.coverAlt + '" loading="lazy"></div>' +
+      '<div><h3>' + p.title + '</h3><p>' + p.summary + '</p></div>' +
+      '<div class="tags">' + p.tags.map(function (x) { return '<span>' + x + '</span>'; }).join('') + '</div></a>';
+  }
+  function renderGrid() { grid.innerHTML = P.map(function (p) { return card(loc(p)); }).join(''); }
+
+  function renderProject(raw) {
+    var p = loc(raw);
+    var others = P.filter(function (x) { return x.slug !== p.slug; }).map(loc);
+    proj.innerHTML =
+      '<a class="back" href="#projetos">' + t('back') + '</a>' +
+      '<div class="case-top"><div><h1>' + p.title + '</h1><p class="sub">' + p.subtitle + '</p>' +
+      '<dl class="meta"><div><dt>' + t('studio') + '</dt><dd>' + p.studio + '</dd></div><div><dt>' + t('delivery') + '</dt><dd>' + p.delivery + '</dd></div><div><dt>' + t('tools') + '</dt><dd>' + p.tools + '</dd></div></dl></div>' +
+      '<div class="case-text">' + p.text.map(function (x) { return '<p>' + x + '</p>'; }).join('') + '</div></div>' +
+      '<div class="gal">' + p.gallery.map(function (g) {
+        return '<figure' + (g.wide ? ' class="wide"' : '') + '><button type="button" data-zoom><img src="' + g.img + '" alt="' + g.alt + '" loading="lazy"></button>' +
+          (g.caption ? '<figcaption>' + g.caption + '</figcaption>' : '') + '</figure>';
+      }).join('') + '</div>' +
+      (others.length ? '<div class="more"><h2>' + t('others') + '</h2><div class="work">' + others.map(card).join('') + '</div></div>' : '');
+  }
+
+  function applyStatic() {
+    document.documentElement.lang = lang === 'en' ? 'en' : 'pt-BR';
+    document.querySelectorAll('[data-en]').forEach(function (el) {
+      if (el.dataset.pt === undefined) el.dataset.pt = el.innerHTML;
+      el.innerHTML = lang === 'en' ? el.dataset.en : el.dataset.pt;
+    });
+    langBtn.textContent = lang === 'en' ? 'PT' : 'EN';
+    c.textContent = t('copy');
+  }
+
+  function route(keep) {
+    var h = decodeURIComponent((location.hash || '').slice(1));
+    var p = P.filter(function (x) { return x.slug === h; })[0];
+    if (p) {
+      renderProject(p);
+      home.hidden = true; proj.hidden = false;
+      document.title = loc(p).title + ' · ' + BASE;
+      if (!keep) window.scrollTo(0, 0);
+    } else {
+      var wasProject = !proj.hidden;
+      proj.hidden = true; home.hidden = false;
+      document.title = BASE;
+      if (!keep) {
+        var el = h && document.getElementById(h);
+        if (el) { el.scrollIntoView(); } else if (wasProject || !h) { window.scrollTo(0, 0); }
+      }
+    }
+  }
+  window.addEventListener('hashchange', function () { route(false); });
+
+  langBtn.addEventListener('click', function () {
+    lang = lang === 'en' ? 'pt' : 'en';
+    try { localStorage.setItem('lang', lang); } catch (e) {}
+    applyStatic(); renderGrid(); route(true);
+  });
+
+  applyStatic(); renderGrid(); route(false);
+
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-zoom]');
+    if (!b) return;
+    var s = b.querySelector('img'); lbimg.src = s.src; lbimg.alt = s.alt;
+    if (lb.showModal) lb.showModal();
+  });
+  document.getElementById('close').addEventListener('click', function () { lb.close(); });
+  lb.addEventListener('click', function (e) { if (e.target === lb || e.target === lbimg) lb.close(); });
+
+  c.addEventListener('click', function () {
+    var txt = document.getElementById('mail').textContent;
+    function ok() { c.textContent = t('copied'); setTimeout(function () { c.textContent = t('copy'); }, 2000); }
+    function sel() { var r = document.createRange(); r.selectNodeContents(document.getElementById('mail')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); c.textContent = t('sel'); }
+    try { navigator.clipboard.writeText(txt).then(ok, sel); } catch (err) { sel(); }
+  });
+})();
+</script>

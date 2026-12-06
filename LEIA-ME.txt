@@ -1,0 +1,12 @@
+Site de portfolio bilingue (PT/EN) - Maria Eduarda Wintgens
+
+Arquivos:
+  index.html   a pagina inteira (visual, estrutura e textos fixos PT/EN)
+  projects.js  os projetos (textos PT e EN e lista de imagens)
+  img/         as imagens
+
+Para adicionar um projeto: ponha as imagens em img/ (JPG, ate 1800 px de largura)
+e copie um bloco do projects.js, preenchendo tambem o bloco "en".
+
+Link direto em ingles: seusite.com/?lang=en   Em portugues: seusite.com/?lang=pt
+Para testar no computador: abra a pasta no terminal e rode  npx serve
